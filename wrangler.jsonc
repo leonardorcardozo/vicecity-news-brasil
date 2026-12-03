@@ -1,0 +1,26 @@
+// Cloudflare Workers: arquivos estáticos + API (worker/index.js) + banco D1.
+// Build: npm run build && cp worker/_headers dist/_headers
+// Deploy: npx wrangler@4 deploy
+// Os segredos ADMIN_PASSWORD e SESSION_SECRET são cadastrados no painel da Cloudflare.
+{
+  "name": "vicecity-news-brasil",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/", "/materia/*", "/api/*", "/uploads/*", "/ads.txt", "/robots.txt", "/sitemap.xml", "/rss.xml"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "vicecity-news", "database_id": "350bc07b-8571-438e-84f9-5c36d07742cb" }
+  ],
+  "vars": {
+    "SITE_URL": "https://vicecitynews.com.br",
+    // Copia o conteúdo do site antigo para um banco vazio. Remover depois da migração.
+    "IMPORT_FROM": "https://vicecity-news-brasil.netlify.app"
+  },
+  "observability": { "enabled": true }
+}

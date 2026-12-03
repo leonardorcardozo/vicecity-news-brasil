@@ -1,5 +1,6 @@
-// API, autenticação e SEO. O mesmo app roda no Node (server/index.js)
-// e na Netlify (netlify/functions/server.mjs).
+// API, autenticação e SEO. O mesmo app roda no Node (server/index.js),
+// na Netlify (netlify/functions/server.mjs) e na Cloudflare (worker/index.js).
+import { Buffer } from 'node:buffer'
 import crypto from 'node:crypto'
 import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
@@ -65,6 +66,7 @@ export function createApp({ storage, password, secret, siteUrl, clientIp, templa
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
   const subscriberKey = (email) => `subs/${sha(email).toString('hex')}`
   const subscribers = async () => {
+    if (storage.values) return storage.values('subs/')
     const keys = await storage.list('subs/')
     return (await Promise.all(keys.map((k) => storage.get(k)))).filter(Boolean)
   }
