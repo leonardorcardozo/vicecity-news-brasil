@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-night: #0c0618;
+  --color-panel: #170e2b;
+  --color-line: #2e2148;
+  --color-muted: #b4a9cc;
+  --color-pink: #ff4fa7;
+  --color-orange: #ffa45c;
+  --color-violet: #8b4dff;
+  --color-aqua: #4de8e0;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-night font-sans text-white antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 2px;
+}
+
+@utility text-sunset {
+  background: linear-gradient(100deg, #ffc371, #ff4fa7 50%, #a56bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-sunset {
+  background: linear-gradient(100deg, #ffa45c, #ff4fa7 55%, #8b4dff);
+}
+
+@utility container-page {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply bg-sunset text-night hover:brightness-110;
+}
+
+@utility btn-ghost {
+  @apply border border-line text-white hover:border-pink hover:bg-white/5;
+}
+
+@utility field {
+  @apply min-h-11 w-full rounded-xl border border-line bg-night/70 px-3 py-2 text-sm text-white placeholder:text-muted/60 focus:border-pink;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-panel;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
