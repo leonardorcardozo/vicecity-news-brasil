@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useSite } from '../lib/site'
+import { WRITERS } from '../lib/writers'
 import { usePageTitle } from '../lib/utils'
 
 function Page({ title, children }: { title: string; children: ReactNode }) {
@@ -8,7 +9,8 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
   usePageTitle(`${title} | ${settings.siteName}`)
   return (
     <div className="container-page max-w-3xl py-10">
-      <h1 className="font-display text-sunset mb-6 text-4xl tracking-wide uppercase">{title}</h1>
+      <h1 className="font-display mb-3 text-5xl tracking-wide uppercase">{title}</h1>
+      <div aria-hidden className="bg-sunset mb-8 h-1 w-24" />
       <div className="prose prose-invert max-w-none prose-a:text-aqua">{children}</div>
     </div>
   )
@@ -18,12 +20,29 @@ export function About() {
   const { settings } = useSite()
   return (
     <Page title="Sobre">
-      <img src="/art/skyline.jpg" alt="" className="aspect-video w-full rounded-2xl object-cover" />
-      <p>O <strong>{settings.siteName}</strong> é um portal de fãs dedicado a Grand Theft Auto VI: notícias, guias e análises.</p>
+      <img src="/art/skyline.jpg" alt="" width={1280} height={720} className="aspect-video w-full rounded-2xl object-cover" />
+      <p>O <strong>{settings.siteName}</strong> é o jornal de quem mora em Leonida: uma página de fãs, não oficial, com notícias reais sobre Grand Theft Auto VI contadas por uma redação fictícia.</p>
       <h2>Linha editorial</h2>
       <p>Cada matéria é marcada como <em>Confirmado</em>, <em>Rumor</em>, <em>Análise</em> ou <em>Guia</em>. Sempre que possível, indicamos as fontes.</p>
       <h2>Independência</h2>
       <p>Não somos afiliados à Rockstar Games nem à Take-Two Interactive. Marcas citadas pertencem a seus donos.</p>
+    </Page>
+  )
+}
+
+export function Newsroom() {
+  return (
+    <Page title="Redação">
+      <p>Quatro personagens fictícios assinam o jornal. As notícias são reais e levam status e fontes.</p>
+      <ul className="not-prose mt-8 divide-y divide-line border-y border-line">
+        {Object.values(WRITERS).map((w) => (
+          <li key={w.name} className="py-6">
+            <h2 className="font-display text-3xl tracking-wide">{w.name}</h2>
+            <p className="mt-1 text-sm text-aqua">{w.beat}, {w.age} anos</p>
+            <p className="mt-3 text-lg">“{w.motto}”</p>
+          </li>
+        ))}
+      </ul>
     </Page>
   )
 }
@@ -71,7 +90,7 @@ export function NotFound() {
   usePageTitle('Página não encontrada')
   return (
     <div className="container-page py-16 text-center">
-      <img src="/art/map.jpg" alt="" className="mx-auto mb-6 aspect-video w-full max-w-md rounded-2xl border border-line object-cover" />
+      <img src="/art/map.jpg" alt="" width={1280} height={720} className="mx-auto mb-6 aspect-video w-full max-w-md rounded-2xl border border-line object-cover" />
       <p className="font-display text-sunset text-8xl">404</p>
       <h1 className="mt-2 text-xl">Você saiu do mapa de Leonida.</h1>
       <Link to="/" className="btn btn-primary mt-6">Voltar ao início</Link>

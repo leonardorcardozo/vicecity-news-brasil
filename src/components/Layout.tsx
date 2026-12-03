@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { siDiscord, siInstagram, siX, siYoutube } from 'simple-icons'
-import { CATEGORY_INFO } from '../lib/categories'
 import { SiteContext, type Consent } from '../lib/site'
 import { api, CATEGORIES } from '../lib/utils'
 import type { SiteData } from '../types'
@@ -18,21 +17,21 @@ const SOCIAL = {
 }
 
 export function Logo({ name }: { name: string }) {
-  // A última palavra vira a assinatura em segunda linha (ex.: "BRASIL").
-  const words = name.split(" ")
-  const last = words.length > 1 ? words.pop() : ""
+  // A última palavra vira a assinatura em segunda linha (ex.: "Brasil").
+  const words = name.split(' ')
+  const last = words.length > 1 ? words.pop() : ''
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${name} — início`}>
-      <img src="/favicon.svg" alt="" width={40} height={40} className="size-10" />
-      <span className="flex flex-col uppercase">
-        <span className="font-display text-sunset text-xl leading-tight tracking-wide sm:text-2xl">{words.join(" ")}</span>
-        {last && <span className="text-[10px] leading-none font-extrabold tracking-[.5em] text-aqua">{last}</span>}
+    <Link to="/" translate="no" className="flex min-w-0 items-center gap-3" aria-label={`${name}, início`}>
+      <img src="/brand/mark.svg" alt="" width={48} height={48} className="size-11 shrink-0 sm:size-12" />
+      <span className="flex min-w-0 flex-col uppercase">
+        <span className="font-display truncate text-xl leading-tight tracking-wide sm:text-3xl">{words.join(' ')}</span>
+        {last && <span className="font-display text-xs leading-none tracking-[.55em] text-aqua">{last}</span>}
       </span>
     </Link>
   )
 }
 
-function Header({ name }: { name: string }) {
+function Header({ name, tagline }: { name: string; tagline: string }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
@@ -50,39 +49,36 @@ function Header({ name }: { name: string }) {
     setQuery('')
   }
 
-  const links = Object.entries(CATEGORIES).map(([key, label]) => {
-    const Icon = CATEGORY_INFO[key].icon
-    return (
+  const links = Object.entries(CATEGORIES).map(([key, label]) => (
     <NavLink
       key={key}
       to={`/categoria/${key}`}
       className={({ isActive }) =>
-        `flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap transition ${isActive ? 'bg-white text-night' : 'text-muted hover:bg-white/10 hover:text-white'}`
+        `border-b-2 py-3 text-sm font-semibold whitespace-nowrap transition-colors ${isActive ? 'border-pink text-white' : 'border-transparent text-muted hover:border-line hover:text-white'}`
       }
     >
-      <Icon aria-hidden className="size-4" />
       {label}
     </NavLink>
-    )
-  })
+  ))
 
   const searchForm = (
     <form role="search" onSubmit={submit} className="relative w-full lg:w-64">
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
-      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar notícias" aria-label="Buscar notícias" className="field pl-9" />
+      <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+      <input type="search" name="q" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar notícias…" aria-label="Buscar notícias" className="field pl-9" />
     </form>
   )
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-night/90 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-18 items-center justify-between gap-4">
         <Logo name={name} />
+        <p className="hidden flex-1 border-l border-line pl-4 text-sm text-muted xl:block">{tagline}</p>
         <div className="hidden lg:block">{searchForm}</div>
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu-mobile" aria-label={open ? 'Fechar menu' : 'Abrir menu'} className="btn btn-ghost px-3 lg:hidden">
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
         </button>
       </div>
-      <nav aria-label="Categorias" className="container-page hidden gap-1 pb-2 lg:flex">
+      <nav aria-label="Categorias" className="container-page hidden justify-between border-t border-line lg:flex">
         {links}
       </nav>
       <AnimatePresence>
@@ -90,7 +86,7 @@ function Header({ name }: { name: string }) {
           <motion.div id="menu-mobile" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden lg:hidden">
             <div className="container-page flex flex-col gap-3 pb-4">
               {searchForm}
-              <nav aria-label="Categorias" className="grid grid-cols-2 gap-1">
+              <nav aria-label="Categorias" className="grid grid-cols-2 gap-x-4">
                 {links}
               </nav>
             </div>
@@ -110,13 +106,14 @@ function Footer({ data, onCookies }: { data: SiteData; onCookies: () => void }) 
         <div className="space-y-3">
           <Logo name={data.settings.siteName} />
           <p className="max-w-md text-sm text-muted">{data.settings.tagline}</p>
-          <p className="max-w-md text-xs text-muted/70">
-            Site de fãs, independente. Não é afiliado, patrocinado nem endossado pela Rockstar Games ou pela Take-Two Interactive. Grand Theft Auto e GTA são marcas de seus respectivos donos. Imagens do jogo © Rockstar Games.
+          <p className="max-w-md text-xs text-muted">
+            Página de fãs, não oficial, sem vínculo com a Rockstar Games. Redatores fictícios. Grand Theft Auto e GTA são marcas de seus respectivos donos. Imagens do jogo © Rockstar Games.
           </p>
         </div>
         <nav aria-label="Institucional" className="flex flex-col items-start gap-2 text-sm">
           <h2 className="font-display text-lg tracking-wide uppercase">Institucional</h2>
           <Link to="/sobre" className="text-muted hover:text-white">Sobre</Link>
+          <Link to="/redacao" className="text-muted hover:text-white">Redação</Link>
           <Link to="/contato" className="text-muted hover:text-white">Contato e anúncios</Link>
           <Link to="/privacidade" className="text-muted hover:text-white">Privacidade</Link>
           <Link to="/termos" className="text-muted hover:text-white">Termos de uso</Link>
@@ -134,15 +131,15 @@ function Footer({ data, onCookies }: { data: SiteData; onCookies: () => void }) 
               )
             })}
             <a href="/rss.xml" aria-label="Feed RSS" title="Feed RSS" className="btn btn-ghost size-11 p-0">
-              <Rss className="size-4" />
+              <Rss aria-hidden className="size-4" />
             </a>
           </div>
           <button type="button" onClick={() => window.scrollTo({ top: 0 })} className="btn btn-ghost mt-3">
-            <ArrowUp className="size-4" /> Voltar ao topo
+            <ArrowUp aria-hidden className="size-4" /> Voltar ao topo
           </button>
         </div>
       </div>
-      <p className="border-t border-line py-4 text-center text-xs text-muted/70">© {new Date().getFullYear()} {data.settings.siteName}</p>
+      <p className="border-t border-line py-4 text-center text-xs text-muted">© {new Date().getFullYear()} {data.settings.siteName}</p>
     </footer>
   )
 }
@@ -151,7 +148,12 @@ export default function Layout() {
   const [data, setData] = useState<SiteData | null>(null)
   const [error, setError] = useState('')
   const [consent, setConsentState] = useState<Consent>(() => {
-    const stored = localStorage.getItem(CONSENT_KEY)
+    let stored: string | null = null
+    try {
+      stored = localStorage.getItem(CONSENT_KEY)
+    } catch {
+      // Navegador sem armazenamento: o aviso volta a aparecer.
+    }
     return stored === 'granted' || stored === 'denied' ? stored : null
   })
   const { pathname } = useLocation()
@@ -168,8 +170,12 @@ export default function Layout() {
   }, [pathname])
 
   const setConsent = (value: Consent) => {
-    if (value) localStorage.setItem(CONSENT_KEY, value)
-    else localStorage.removeItem(CONSENT_KEY)
+    try {
+      if (value) localStorage.setItem(CONSENT_KEY, value)
+      else localStorage.removeItem(CONSENT_KEY)
+    } catch {
+      // Sem armazenamento, a escolha vale só nesta visita.
+    }
     setConsentState(value)
   }
 
@@ -197,16 +203,16 @@ export default function Layout() {
   return (
     <SiteContext.Provider value={{ ...data, consent, setConsent }}>
       <a href="#conteudo" className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50">Pular para o conteúdo</a>
-      <Header name={data.settings.siteName} />
-      <motion.main id="conteudo" key={pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+      <Header name={data.settings.siteName} tagline={data.settings.tagline} />
+      <main id="conteudo">
         <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
           <Outlet />
         </Suspense>
-      </motion.main>
+      </main>
       <Footer data={data} onCookies={() => setConsent(null)} />
       <AnimatePresence>
         {consent === null && (
-          <motion.div role="region" aria-label="Aviso de cookies" initial={{ y: 120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 120, opacity: 0 }} className="card fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-3xl flex-col gap-3 p-4 shadow-2xl sm:flex-row sm:items-center">
+          <motion.div role="region" aria-label="Aviso de cookies" initial={{ y: 120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 120, opacity: 0 }} className="card fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-3xl flex-col gap-3 p-4 shadow-2xl sm:flex-row sm:items-center">
             <p className="flex-1 text-sm text-muted">
               Usamos cookies para publicidade e para melhorar o site. Você escolhe se os anúncios podem ser personalizados. <Link to="/privacidade" className="text-aqua underline">Saiba mais</Link>
             </p>

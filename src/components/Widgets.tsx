@@ -1,4 +1,4 @@
-import { Flame, Mail } from 'lucide-react'
+import { Flame, Mail, Pause, Play } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { useSite } from '../lib/site'
@@ -7,23 +7,29 @@ import AdSlot from './AdSlot'
 
 export function Ticker() {
   const { settings } = useSite()
+  const [paused, setPaused] = useState(false)
   if (!settings.ticker.length) return null
   const items = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
       {settings.ticker.map((item) => (
-        <li key={item} className="px-6 text-sm font-bold whitespace-nowrap">
-          <span aria-hidden className="mr-6">✦</span>
+        <li key={item} className="flex items-center gap-6 pr-6 text-sm font-bold whitespace-nowrap">
           {item}
+          <span aria-hidden className="sun size-3 brightness-0" />
         </li>
       ))}
     </ul>
   )
   return (
-    <div aria-label="Últimas" role="region" className="bg-sunset overflow-hidden py-2 text-night">
-      <div className="animate-marquee flex w-max hover:[animation-play-state:paused]">
-        {items(false)}
-        {items(true)}
+    <div aria-label="Avisos da cidade" role="region" className="bg-sunset flex items-center text-night">
+      <div className="min-w-0 flex-1 overflow-hidden py-2 pl-4">
+        <div className={`animate-marquee flex w-max hover:[animation-play-state:paused] ${paused ? '[animation-play-state:paused]' : ''}`}>
+          {items(false)}
+          {items(true)}
+        </div>
       </div>
+      <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Retomar avisos' : 'Pausar avisos'} className="grid size-11 shrink-0 cursor-pointer place-items-center bg-night text-white">
+        {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
+      </button>
     </div>
   )
 }
@@ -45,14 +51,14 @@ export function Countdown() {
   return (
     <section aria-label="Contagem regressiva" className="card relative overflow-hidden p-5 text-center">
       <div aria-hidden className="bg-sunset absolute inset-x-0 top-0 h-1" />
-      <p className="text-xs font-bold tracking-widest text-aqua uppercase">{left ? 'Contagem regressiva' : 'Já disponível'}</p>
+      <p className="text-sm font-bold text-aqua">{left ? 'Contagem regressiva' : 'Já disponível'}</p>
       <h2 className="font-display mt-1 text-xl tracking-wide">{settings.event.label}</h2>
       {left > 0 && (
         <div role="timer" className="mt-4 grid grid-cols-4 gap-2">
           {parts.map(([label, value]) => (
             <div key={label} className="rounded-xl bg-night/70 py-3">
               <span className="font-display text-sunset block text-3xl tabular-nums">{String(value).padStart(2, '0')}</span>
-              <span className="text-[10px] font-semibold text-muted uppercase">{label}</span>
+              <span className="text-xs font-semibold text-muted">{label}</span>
             </div>
           ))}
         </div>
@@ -67,7 +73,7 @@ export function Trending() {
   return (
     <section className="card p-5">
       <h2 className="font-display flex items-center gap-2 text-xl tracking-wide uppercase">
-        <Flame className="size-5 text-orange" /> Em alta
+        <Flame aria-hidden className="size-5 text-orange" /> Em alta
       </h2>
       <ol className="mt-3 divide-y divide-line">
         {top.map((post, i) => (
@@ -101,13 +107,13 @@ export function Newsletter() {
   return (
     <section className="card p-5">
       <h2 className="font-display flex items-center gap-2 text-xl tracking-wide uppercase">
-        <Mail className="size-5 text-aqua" /> Rádio Leonida
+        <Mail aria-hidden className="size-5 text-aqua" /> Rádio Leonida
       </h2>
-      <p className="mt-1 text-sm text-muted">Receba o resumo da semana no seu e-mail.</p>
+      <p className="mt-1 text-sm text-muted">O resumo da semana em Leonida no seu e-mail.</p>
       <form onSubmit={submit} className="mt-3 space-y-3">
-        <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seu@email.com" aria-label="Seu e-mail" className="field" />
+        <input type="email" name="email" required autoComplete="email" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com…" aria-label="Seu e-mail" className="field" />
         <label className="flex items-start gap-2 text-xs text-muted">
-          <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-4 accent-pink" />
+          <input type="checkbox" name="consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-4 accent-pink" />
           <span>
             Aceito receber e-mails conforme a <Link to="/privacidade" className="text-aqua underline">política de privacidade</Link>.
           </span>

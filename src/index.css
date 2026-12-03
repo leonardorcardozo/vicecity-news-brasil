@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/* Identidade Leonida: pôr do sol e neon tropical, com arte e tipografia próprias. */
 @theme {
   --font-display: 'Anton', 'Arial Narrow', sans-serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
@@ -12,7 +13,16 @@
   --color-orange: #ffa45c;
   --color-violet: #8b4dff;
   --color-aqua: #4de8e0;
+  --color-sol: #ffc371;
   --animate-marquee: marquee 40s linear infinite;
+  --animate-sunrise: sunrise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes sunrise {
+    from {
+      transform: translateY(35%);
+      opacity: 0;
+    }
+  }
 
   @keyframes marquee {
     to {
@@ -28,6 +38,21 @@ html {
 
 body {
   @apply bg-night font-sans text-white antialiased;
+  -webkit-tap-highlight-color: rgb(255 79 167 / 0.25);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 :focus-visible {
@@ -43,7 +68,19 @@ body {
 }
 
 @utility bg-sunset {
-  background: linear-gradient(100deg, #ffa45c, #ff4fa7 55%, #8b4dff);
+  background: linear-gradient(100deg, #ffa45c, #ff4fa7 55%, #a56bff);
+}
+
+/* Sol listrado: a mesma figura da marca. */
+@utility sun {
+  border-radius: 9999px;
+  background: linear-gradient(#ffc371, #ff4fa7 55%, #8b4dff);
+  mask-image: linear-gradient(#000 55%, #0000 0 58%, #000 0 68%, #0000 0 72%, #000 0 82%, #0000 0 87%, #000 0);
+}
+
+/* Na manchete só o topo do sol aparece: as listras sobem junto. */
+@utility sun-rising {
+  mask-image: linear-gradient(#000 9%, #0000 0 10%, #000 0 15%, #0000 0 16.8%, #000 0 21%, #0000 0 23.5%, #000 0);
 }
 
 @utility container-page {
@@ -64,7 +101,7 @@ body {
 }
 
 @utility field {
-  @apply min-h-11 w-full rounded-xl border border-line bg-night/70 px-3 py-2 text-sm text-white placeholder:text-muted/60 focus:border-pink;
+  @apply min-h-11 w-full rounded-xl border border-line bg-night/70 px-3 py-2 text-sm text-white placeholder:text-muted focus:border-pink;
 }
 
 @utility card {

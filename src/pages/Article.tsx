@@ -11,6 +11,7 @@ import Cover from '../components/Cover'
 import NewsCard, { Badge } from '../components/NewsCard'
 import { Sidebar } from '../components/Widgets'
 import { useSite } from '../lib/site'
+import { writerFor } from '../lib/writers'
 import { api, CATEGORIES, formatDate, PROSE, readingTime, usePageTitle } from '../lib/utils'
 import { NotFound } from './Static'
 
@@ -29,7 +30,11 @@ function Share({ title }: { title: string }) {
   const [copied, setCopied] = useState(false)
   const url = window.location.href
   const copy = async () => {
-    await navigator.clipboard.writeText(url)
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {
+      return
+    }
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -84,9 +89,9 @@ export default function Article() {
             <Link to="/" className="hover:text-white">Início</Link> / <Link to={`/categoria/${post.category}`} className="hover:text-white">{CATEGORIES[post.category] ?? post.category}</Link>
           </nav>
           <Badge post={post} />
-          <h1 className="font-display mt-3 max-w-4xl text-3xl leading-[1.1] tracking-wide uppercase sm:text-5xl">{post.title}</h1>
+          <h1 className="font-display mt-3 max-w-4xl text-3xl leading-[1.2] tracking-wide uppercase sm:text-5xl sm:leading-[1.18]">{post.title}</h1>
           <p className="mt-3 text-sm text-muted">
-            Por {post.author} · <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time> · {readingTime(post)} min de leitura
+            Por <Link to="/redacao" className="underline">{writerFor(post).name}</Link> (personagem), em <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>. {readingTime(post)} min de leitura.
           </p>
         </div>
       </header>
@@ -108,16 +113,24 @@ export default function Article() {
             </>
           )}
 
-          {post.sources.length > 0 && (
-            <section className="card mt-8 p-4 text-sm">
-              <h2 className="font-bold">Fontes</h2>
-              <ul className="mt-2 list-inside list-disc">
-                {post.sources.map((s) => (
-                  <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-aqua underline">{s.label}</a></li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <aside aria-labelledby="fora" className="mt-10 rounded-lg border-2 border-sol bg-panel p-5 text-sm">
+            <h2 id="fora" className="font-display text-2xl tracking-wide text-sol">Fora de Leonida</h2>
+            <p className="mt-1 text-muted">Sobre GTA VI no mundo real.</p>
+            {post.realFact && <p className="mt-3 text-base">{post.realFact}</p>}
+            <p className="mt-3 flex items-center gap-2">Status: <Badge post={post} /></p>
+            {post.sources.length > 0 ? (
+              <>
+                <h3 className="mt-4 font-bold">Fontes</h3>
+                <ul className="mt-1 list-inside list-disc break-words">
+                  {post.sources.map((s) => (
+                    <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-aqua underline">{s.label}</a></li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="mt-3 text-muted">Ainda sem fontes listadas.</p>
+            )}
+          </aside>
 
           {post.tags.length > 0 && (
             <ul aria-label="Tags" className="mt-6 flex flex-wrap gap-2">
@@ -134,9 +147,9 @@ export default function Article() {
       </div>
 
       <section className="container-page mt-14">
-        <h2 className="font-display mb-5 text-3xl tracking-wide uppercase">Continue <span className="text-sunset">na rota</span></h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((p, i) => <NewsCard key={p.id} post={p} index={i} />)}
+        <h2 className="font-display mb-5 text-3xl tracking-wide uppercase">Mais do seu bairro</h2>
+        <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((p) => <NewsCard key={p.id} post={p} />)}
         </div>
       </section>
     </>

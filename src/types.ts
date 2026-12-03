@@ -16,6 +16,8 @@ export interface Post {
   cover: CoverTheme
   image: string
   imageCaption?: string
+  /** Texto direto do quadro "Fora de Leonida". */
+  realFact?: string
   tags: string[]
   sources: { label: string; url: string }[]
   publishedAt: string

@@ -19,8 +19,8 @@ export const CATEGORIES: Record<string, string> = {
   mapa: 'Mapa',
   personagens: 'Personagens',
   veiculos: 'Veículos',
-  rockstar: 'Rockstar',
-  rumores: 'Rumores',
+  rockstar: 'Do Lado de Lá',
+  rumores: 'Boca do Povo',
 }
 
 export const VERIFICATION: Record<Verification, { label: string; className: string }> = {

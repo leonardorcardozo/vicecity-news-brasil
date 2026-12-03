@@ -187,6 +187,7 @@ export function createApp({ storage, password, secret, siteUrl, clientIp, templa
         cover: ['sunset', 'neon', 'ocean', 'swamp', 'night', 'chrome'].includes(input.cover) ? input.cover : 'sunset',
         image: safeUrl(input.image),
         imageCaption: text(input.imageCaption, 200),
+        realFact: text(input.realFact, 600),
         tags: (Array.isArray(input.tags) ? input.tags : []).map((t) => text(t, 30)).filter(Boolean).slice(0, 8),
         sources: (Array.isArray(input.sources) ? input.sources : [])
           .map((s) => ({ label: text(s?.label, 80), url: safeUrl(s?.url) }))
@@ -301,7 +302,7 @@ export function createApp({ storage, password, secret, siteUrl, clientIp, templa
     const urls = [
       { loc: '/' },
       { loc: '/noticias' },
-      ...['sobre', 'contato', 'privacidade', 'termos'].map((p) => ({ loc: `/${p}` })),
+      ...['redacao', 'sobre', 'contato', 'privacidade', 'termos'].map((p) => ({ loc: `/${p}` })),
       ...published(await content()).map((p) => ({ loc: `/materia/${p.slug}`, lastmod: p.updatedAt })),
     ]
     const entries = urls

@@ -6,6 +6,7 @@ import Cover, { THEMES } from '../components/Cover'
 import { MARKDOWN } from '../components/Figure'
 import ImagePicker from './ImagePicker'
 import { api, CATEGORIES, PROSE, VERIFICATION } from '../lib/utils'
+import { WRITERS } from '../lib/writers'
 import type { Post } from '../types'
 import type { AdminProps } from './Admin'
 import { Field, Status, Title, Toggle } from './ui'
@@ -18,7 +19,7 @@ const toLocal = (iso: string) => {
 
 const blank = () => ({
   title: '', slug: '', excerpt: '', content: '', category: 'noticias', verification: 'confirmado',
-  status: 'draft', featured: false, author: 'Redação', cover: 'sunset', image: '', imageCaption: '',
+  status: 'draft', featured: false, author: 'Redação', cover: 'sunset', image: '', imageCaption: '', realFact: '',
   tags: '', sources: '', publishedAt: toLocal(new Date().toISOString()),
 })
 
@@ -27,6 +28,7 @@ type Form = ReturnType<typeof blank>
 const fromPost = (p: Post): Form => ({
   ...p,
   imageCaption: p.imageCaption ?? '',
+  realFact: p.realFact ?? '',
   tags: p.tags.join(', '),
   sources: p.sources.map((s) => `${s.label} | ${s.url}`).join('\n'),
   publishedAt: toLocal(p.publishedAt),
@@ -57,7 +59,7 @@ export default function Editor({ data, reload }: AdminProps) {
     setDirty(true)
     setStatus(null)
   }
-  const bind = (key: 'title' | 'slug' | 'excerpt' | 'content' | 'category' | 'verification' | 'status' | 'author' | 'image' | 'imageCaption' | 'tags' | 'sources' | 'publishedAt') => ({
+  const bind = (key: 'title' | 'slug' | 'excerpt' | 'content' | 'category' | 'verification' | 'status' | 'author' | 'image' | 'imageCaption' | 'realFact' | 'tags' | 'sources' | 'publishedAt') => ({
     value: form[key],
     onChange: (e: { target: { value: string } }) => set(key, e.target.value),
     className: 'field',
@@ -115,6 +117,9 @@ export default function Editor({ data, reload }: AdminProps) {
             )}
             <p className="mt-1 text-xs text-muted">Imagem no texto: ![legenda](/img/rockstar/nome.jpg). Use ## para subtítulos. O anúncio da matéria entra antes do segundo subtítulo.</p>
           </div>
+          <Field label="Fora de Leonida" hint="O fato em linguagem direta, sem personagem. Aparece no fim da matéria com o selo e as fontes.">
+            <textarea rows={3} maxLength={600} {...bind('realFact')} />
+          </Field>
           <Field label="Fontes" hint="Uma por linha: Nome | https://endereco">
             <textarea rows={3} {...bind('sources')} />
           </Field>
@@ -146,7 +151,13 @@ export default function Editor({ data, reload }: AdminProps) {
                 {Object.entries(VERIFICATION).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
               </select>
             </Field>
-            <Field label="Autor"><input {...bind('author')} /></Field>
+            <Field label="Redator (personagem)">
+              <select {...bind('author')}>
+                <option value="Redação">Automático, pela categoria</option>
+                {Object.values(WRITERS).map((w) => <option key={w.name} value={w.name}>{w.name}</option>)}
+                {form.author !== 'Redação' && !Object.values(WRITERS).some((w) => w.name === form.author) && <option value={form.author}>{form.author}</option>}
+              </select>
+            </Field>
             <Field label="Tags" hint="Separadas por vírgula."><input {...bind('tags')} /></Field>
             <Field label="Endereço (slug)" hint="Vazio = gerado a partir do título."><input {...bind('slug')} /></Field>
           </div>

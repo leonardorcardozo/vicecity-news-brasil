@@ -14,7 +14,9 @@ export default function Listing() {
   const [params] = useSearchParams()
   const query = params.get('q') ?? ''
   const { posts, settings } = useSite()
-  const [visible, setVisible] = useState(PAGE)
+  const [shown, setShown] = useState({ key: '', count: PAGE })
+  const listKey = `${category}?${query}`
+  const visible = shown.key === listKey ? shown.count : PAGE
 
   const title = query ? `Busca: “${query}”` : category ? (CATEGORIES[category] ?? category) : 'Todas as notícias'
   usePageTitle(`${title} | ${settings.siteName}`)
@@ -27,8 +29,8 @@ export default function Listing() {
   return (
     <div className="container-page grid gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_300px]">
       <section>
-        <header className="relative isolate mb-6 flex min-h-44 flex-col justify-end overflow-hidden rounded-2xl border border-line p-5">
-          {info && <img src={`/art/${info.art}.jpg`} alt="" className="absolute inset-0 -z-20 size-full object-cover" />}
+        <header className="relative isolate mb-6 flex min-h-44 flex-col justify-end overflow-hidden rounded-lg border border-line p-5">
+          {info && <img src={`/art/${info.art}.jpg`} alt="" width={1280} height={720} className="absolute inset-0 -z-20 size-full object-cover" />}
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/60 to-transparent" />
           <h1 className="font-display flex items-center gap-3 text-4xl tracking-wide uppercase">
             {Icon && <Icon aria-hidden className="size-8 text-aqua" />}
@@ -39,23 +41,23 @@ export default function Listing() {
         </header>
         <AdSlot slot="leaderboard" className="mb-6" />
         {results.length ? (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2">
             {results.slice(0, visible).map((post, i) => (
               <Fragment key={post.id}>
-                <NewsCard post={post} index={i} />
+                <NewsCard post={post} />
                 {(i + 1) % 6 === 4 && <AdSlot slot="infeed" className="sm:col-span-2" />}
               </Fragment>
             ))}
           </div>
         ) : (
           <div className="card p-8 text-center">
-            <p className="text-muted">Nada por aqui ainda.</p>
+            <p className="text-muted">{query ? 'Nenhuma matéria com esses termos. Tente outra palavra.' : 'Ainda não há matérias nesta seção.'}</p>
             <Link to="/noticias" className="btn btn-primary mt-4">Ver todas as notícias</Link>
           </div>
         )}
         {results.length > visible && (
           <div className="mt-8 text-center">
-            <button type="button" onClick={() => setVisible(visible + PAGE)} className="btn btn-ghost">Carregar mais</button>
+            <button type="button" onClick={() => setShown({ key: listKey, count: visible + PAGE })} className="btn btn-ghost">Carregar mais</button>
           </div>
         )}
       </section>

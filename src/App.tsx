@@ -3,7 +3,7 @@ import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Listing from './pages/Listing'
-import { About, Contact, NotFound, Privacy, Terms } from './pages/Static'
+import { About, Contact, Newsroom, NotFound, Privacy, Terms } from './pages/Static'
 
 const Article = lazy(() => import('./pages/Article'))
 const Admin = lazy(() => import('./admin/Admin'))
@@ -25,6 +25,7 @@ export default function App() {
         <Route path="categoria/:category" element={<Listing />} />
         <Route path="materia/:slug" element={<Article />} />
         <Route path="sobre" element={<About />} />
+        <Route path="redacao" element={<Newsroom />} />
         <Route path="contato" element={<Contact />} />
         <Route path="privacidade" element={<Privacy />} />
         <Route path="termos" element={<Terms />} />
