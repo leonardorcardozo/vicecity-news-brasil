@@ -18,9 +18,7 @@
     { "binding": "DB", "database_name": "vicecity-news", "database_id": "350bc07b-8571-438e-84f9-5c36d07742cb" }
   ],
   "vars": {
-    "SITE_URL": "https://vicecitynews.com.br",
-    // Copia o conteúdo do site antigo para um banco vazio. Remover depois da migração.
-    "IMPORT_FROM": "https://vicecity-news-brasil.netlify.app"
+    "SITE_URL": "https://vicecitynews.com.br"
   },
   "observability": { "enabled": true }
 }
