@@ -2,7 +2,7 @@ import { ArrowUp, Menu, Rss, Search, X } from 'lucide-react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react'
 import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { siDiscord, siInstagram, siX, siYoutube } from 'simple-icons'
+import { siDiscord, siInstagram, siTiktok, siX, siYoutube } from 'simple-icons'
 import { SiteContext, type Consent } from '../lib/site'
 import { api, CATEGORIES } from '../lib/utils'
 import type { SiteData } from '../types'
@@ -12,6 +12,7 @@ const CONSENT_KEY = 'vw-consent'
 const SOCIAL = {
   youtube: { icon: siYoutube, label: 'YouTube' },
   instagram: { icon: siInstagram, label: 'Instagram' },
+  tiktok: { icon: siTiktok, label: 'TikTok' },
   x: { icon: siX, label: 'X' },
   discord: { icon: siDiscord, label: 'Discord' },
 }

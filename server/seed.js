@@ -39,7 +39,7 @@ export const seed = {
       'GTA VI Online ainda não tem data oficial',
     ],
     event: { label: 'Trilha sonora original de GTA VI', date: '2026-12-11T03:00:00.000Z' },
-    social: { youtube: '', instagram: '', x: '', discord: '' },
+    social: { youtube: '', instagram: '', tiktok: '', x: '', discord: '' },
   },
   ads: {
     publisherId: '',

@@ -242,6 +242,7 @@ export function createApp({ storage, password, secret, siteUrl, clientIp, templa
       social: {
         youtube: safeUrl(b.social?.youtube),
         instagram: safeUrl(b.social?.instagram),
+        tiktok: safeUrl(b.social?.tiktok),
         x: safeUrl(b.social?.x),
         discord: safeUrl(b.social?.discord),
       },

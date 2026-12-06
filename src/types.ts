@@ -31,7 +31,7 @@ export interface Settings {
   contactEmail: string
   ticker: string[]
   event: { label: string; date: string }
-  social: { youtube: string; instagram: string; x: string; discord: string }
+  social: { youtube: string; instagram: string; tiktok: string; x: string; discord: string }
 }
 
 export interface Ads {

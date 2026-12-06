@@ -5,7 +5,7 @@ import type { AdminProps } from './Admin'
 import { Field, Status, Title } from './ui'
 
 export default function SettingsPage({ data, reload }: AdminProps) {
-  const [form, setForm] = useState<Settings>(data.settings)
+  const [form, setForm] = useState<Settings>({ ...data.settings, social: { youtube: '', instagram: '', tiktok: '', x: '', discord: '', ...data.settings.social } })
   const [ticker, setTicker] = useState(data.settings.ticker.join('\n'))
   const [date, setDate] = useState(() => {
     const d = new Date(data.settings.event.date)
@@ -50,7 +50,7 @@ export default function SettingsPage({ data, reload }: AdminProps) {
       </section>
       <section className="card space-y-3 p-5">
         <h2 className="font-bold">Redes sociais</h2>
-        {(Object.keys(form.social) as (keyof Settings['social'])[]).map((key) => (
+        {(['youtube', 'instagram', 'tiktok', 'x', 'discord'] as (keyof Settings['social'])[]).map((key) => (
           <Field key={key} label={key.toUpperCase()}>
             <input type="url" value={form.social[key]} onChange={(e) => update({ social: { ...form.social, [key]: e.target.value } })} placeholder="https://…" className="field" />
           </Field>
