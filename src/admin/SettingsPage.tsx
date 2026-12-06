@@ -5,7 +5,7 @@ import type { AdminProps } from './Admin'
 import { Field, Status, Title } from './ui'
 
 export default function SettingsPage({ data, reload }: AdminProps) {
-  const [form, setForm] = useState<Settings>({ ...data.settings, social: { youtube: '', instagram: '', tiktok: '', x: '', discord: '', ...data.settings.social } })
+  const [form, setForm] = useState<Settings>({ ...data.settings, social: { ...data.settings.social, tiktok: data.settings.social.tiktok ?? '' } })
   const [ticker, setTicker] = useState(data.settings.ticker.join('\n'))
   const [date, setDate] = useState(() => {
     const d = new Date(data.settings.event.date)
