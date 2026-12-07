@@ -72,6 +72,7 @@ export function Privacy() {
         <li><strong>Leitura do site:</strong> contamos de forma anônima quantas vezes cada matéria é aberta. O contador não guarda seu nome, e-mail nem endereço IP. Para não contar a mesma visita várias vezes, o navegador guarda um marcador temporário que some quando a aba é fechada.</li>
         <li><strong>Newsletter:</strong> se você se inscrever, guardamos seu e-mail, a data da inscrição e o fato de você ter aceitado esta política. Usamos o e-mail apenas para enviar novidades do site. Você pode sair a qualquer momento.</li>
         <li><strong>Contato:</strong> se você nos escrever, usamos o e-mail e a mensagem para responder.</li>
+        <li><strong>Estatísticas de acesso (Cloudflare Web Analytics):</strong> medimos, de forma agregada, páginas vistas, país, tipo de aparelho, origem da visita (por exemplo, um link de rede social) e a velocidade de carregamento. Essa ferramenta não usa cookies nem identifica você, e não cria perfil de navegação. Os dados são processados pela Cloudflare.</li>
         <li><strong>Sua escolha sobre cookies:</strong> ela fica salva no seu próprio navegador, para o aviso não aparecer a cada visita.</li>
         <li><strong>Dados técnicos de acesso:</strong> como qualquer site, o provedor de hospedagem (Cloudflare) processa o endereço IP e dados do navegador para entregar as páginas e proteger o site contra abusos. Isso acontece fora do nosso controle direto e segue as políticas da Cloudflare.</li>
       </ul>
