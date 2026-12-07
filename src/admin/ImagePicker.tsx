@@ -1,6 +1,5 @@
 import { Upload } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
-import PHOTOS from '../lib/photos.json'
 
 const ARTS = [
   'skyline', 'highway', 'nightlife', 'keys', 'grassrivers', 'kalaga', 'ambrosia', 'gellhorn', 'duo', 'crew', 'garage',
@@ -8,7 +7,7 @@ const ARTS = [
   'security', 'online', 'monitor', 'map',
 ].map((name) => `/art/${name}.jpg`)
 
-const LIBRARY = [...PHOTOS, ...ARTS]
+const LIBRARY = ARTS
 
 export default function ImagePicker({ value, onChange }: { value: string; onChange: (url: string) => void }) {
   const [error, setError] = useState('')

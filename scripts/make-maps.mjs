@@ -1,6 +1,7 @@
 // Marca as regiões sobre o pôster oficial do mapa de Leonida (Rockstar Games).
 // Coordenadas em pixels do arquivo de 1920×2628, sobre os nomes impressos no próprio mapa.
 // Uso: npm run maps
+// Atenção: o pôster de origem foi removido do repositório em 07/12/2026. Para refazer os mapas, o arquivo precisa ser restaurado antes.
 import fs from 'node:fs'
 import sharp from 'sharp'
 

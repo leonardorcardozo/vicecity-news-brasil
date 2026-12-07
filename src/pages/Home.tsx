@@ -73,7 +73,7 @@ function Voices({ posts }: { posts: Post[] }) {
     <section aria-labelledby="vozes" className="container-page mt-16">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <h2 id="vozes" className="font-display text-3xl tracking-wide uppercase">Quem escreve a cidade</h2>
-        <Link to="/redacao" className="text-sm font-bold text-aqua hover:underline">Conhecer a redação</Link>
+        <Link to="/redacao" className="tap text-sm font-bold text-aqua hover:underline">Conhecer a redação</Link>
       </div>
       <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
         {Object.values(WRITERS).map((w) => {
@@ -142,14 +142,15 @@ export default function Home() {
       <div className="container-page mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
           {picks.length > 0 && (
-            <section aria-label="Destaques" className="mb-12 grid gap-x-6 gap-y-9 sm:grid-cols-2">
+            <section aria-labelledby="destaques" className="mb-12 grid gap-x-6 gap-y-9 sm:grid-cols-2">
+              <h2 id="destaques" className="sr-only">Destaques</h2>
               {picks.map((post) => <NewsCard key={post.id} post={post} />)}
             </section>
           )}
           <section aria-labelledby="agora">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <h2 id="agora" className="font-display text-3xl tracking-wide uppercase">Agora em Leonida</h2>
-              <Link to="/noticias" className="text-sm font-bold text-aqua hover:underline">Ver todas as notícias</Link>
+              <Link to="/noticias" className="tap text-sm font-bold text-aqua hover:underline">Ver todas as notícias</Link>
             </div>
             <Timeline posts={latest} />
           </section>

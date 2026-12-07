@@ -115,7 +115,7 @@ export default function Editor({ data, reload }: AdminProps) {
             ) : (
               <textarea id="content" required rows={18} {...bind('content')} className="field font-mono leading-relaxed" />
             )}
-            <p className="mt-1 text-xs text-muted">Imagem no texto: ![legenda](/img/rockstar/nome.jpg). Use ## para subtítulos. O anúncio da matéria entra antes do segundo subtítulo.</p>
+            <p className="mt-1 text-xs text-muted">Imagem no texto: ![legenda](/art/nome.jpg). Use ## para subtítulos. O anúncio da matéria entra antes do segundo subtítulo.</p>
           </div>
           <Field label="Fora de Leonida" hint="O fato em linguagem direta, sem personagem. Aparece no fim da matéria com o selo e as fontes.">
             <textarea rows={3} maxLength={600} {...bind('realFact')} />

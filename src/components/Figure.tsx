@@ -6,7 +6,7 @@ import type { Components } from 'react-markdown'
 
 function Figure({ src, alt }: ComponentProps<'img'>) {
   if (typeof src !== 'string' || !src) return null
-  const official = src.startsWith('/img/rockstar/') || src.startsWith('/img/mapas/')
+  const official = src.startsWith('/img/mapas/')
   return (
     <span className="not-prose my-6 block">
       <a href={src} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-xl border border-line">

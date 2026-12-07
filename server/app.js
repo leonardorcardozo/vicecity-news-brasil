@@ -359,7 +359,11 @@ export function createApp({ storage, password, secret, siteUrl, clientIp, templa
         author: { '@type': 'Organization', name: siteName },
         mainEntityOfPage: url,
       }
+      // A imagem principal (capa da matéria ou da manchete) é pedida já no HTML, sem esperar o JavaScript.
+      const hero = post ? post.image : pathname === '/' ? (() => { const list = published(data); return (list.find((p) => p.featured) ?? list[0])?.image })() : ''
+      const preload = hero && hero.startsWith('/') ? `<link rel="preload" as="image" href="${escapeHtml(hero)}" fetchpriority="high">` : ''
       const meta = [
+        preload,
         `<title>${escapeHtml(title)}</title>`,
         `<meta name="description" content="${escapeHtml(description)}">`,
         `<meta property="og:title" content="${escapeHtml(title)}">`,

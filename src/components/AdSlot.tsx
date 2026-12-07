@@ -33,6 +33,15 @@ function loadAdSense(publisherId: string) {
   document.head.appendChild(script)
 }
 
+function previewPlaceholder() {
+  if (import.meta.env.DEV) return true
+  try {
+    return new URLSearchParams(window.location.search).has('adtest')
+  } catch {
+    return false
+  }
+}
+
 export default function AdSlot({ slot, className = '' }: { slot: SlotKey; className?: string }) {
   const { ads, consent } = useSite()
   const def = SLOTS[slot]
@@ -66,6 +75,8 @@ export default function AdSlot({ slot, className = '' }: { slot: SlotKey; classN
   if (!active) return null
   // Sem IDs e fora do modo de teste: não ocupa espaço no site publicado.
   if (!ads.testMode && !live) return null
+  // Modo de teste: o placeholder só aparece em desenvolvimento ou com ?adtest na URL, nunca para o público.
+  if (!live && !previewPlaceholder()) return null
 
   return (
     <aside ref={ref} aria-label="Publicidade" className={className}>

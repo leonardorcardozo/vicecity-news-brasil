@@ -104,6 +104,10 @@ textarea {
   @apply min-h-11 w-full rounded-xl border border-line bg-night/70 px-3 py-2 text-sm text-white placeholder:text-muted focus:border-pink;
 }
 
+@utility tap {
+  @apply inline-flex min-h-11 items-center;
+}
+
 @utility card {
   @apply rounded-2xl border border-line bg-panel;
 }

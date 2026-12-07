@@ -113,7 +113,7 @@ export function Newsletter() {
       <form onSubmit={submit} className="mt-3 space-y-3">
         <input type="email" name="email" required autoComplete="email" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com…" aria-label="Seu e-mail" className="field" />
         <label className="flex items-start gap-2 text-xs text-muted">
-          <input type="checkbox" name="consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-4 accent-pink" />
+          <input type="checkbox" name="consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 accent-pink" />
           <span>
             Aceito receber e-mails conforme a <Link to="/privacidade" className="text-aqua underline">política de privacidade</Link>.
           </span>

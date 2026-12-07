@@ -25,7 +25,7 @@ export default function Cover({ theme, image, alt = '', className = '', eager = 
   const id = useId()
   const t = THEMES[theme] ?? THEMES.sunset
 
-  if (image) return <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} width={1280} height={720} className={`size-full object-cover ${className}`} />
+  if (image) return <img src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} width={1280} height={720} className={`size-full object-cover ${className}`} />
 
   const buildings = [40, 66, 48, 92, 58, 112, 74, 46, 84, 60, 38]
   return (

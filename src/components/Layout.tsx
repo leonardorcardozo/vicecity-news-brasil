@@ -25,12 +25,13 @@ export function Logo({ name }: { name: string }) {
   const words = name.split(' ')
   const last = words.length > 1 ? words.pop() : ''
   return (
-    <Link to="/" translate="no" className="flex min-w-0 items-center gap-3" aria-label={`${name}, início`}>
+    <Link to="/" translate="no" className="flex min-w-0 items-center gap-3">
       <img src="/brand/mark.svg" alt="" width={48} height={48} className="size-11 shrink-0 sm:size-12" />
       <span className="flex min-w-0 flex-col uppercase">
         <span className="font-display truncate text-xl leading-tight tracking-wide sm:text-3xl">{words.join(' ')}</span>
         {last && <span className="font-display text-xs leading-none tracking-[.55em] text-aqua">{last}</span>}
       </span>
+      <span className="sr-only">, início</span>
     </Link>
   )
 }
@@ -114,14 +115,14 @@ function Footer({ data, onCookies }: { data: SiteData; onCookies: () => void }) 
             Página de fãs, não oficial, sem vínculo com a Rockstar Games. Redatores fictícios. Grand Theft Auto e GTA são marcas de seus respectivos donos. Imagens do jogo © Rockstar Games.
           </p>
         </div>
-        <nav aria-label="Institucional" className="flex flex-col items-start gap-2 text-sm">
+        <nav aria-label="Institucional" className="flex flex-col items-start text-sm">
           <h2 className="font-display text-lg tracking-wide uppercase">Institucional</h2>
-          <Link to="/sobre" className="text-muted hover:text-white">Sobre</Link>
-          <Link to="/redacao" className="text-muted hover:text-white">Redação</Link>
-          <Link to="/contato" className="text-muted hover:text-white">Contato e anúncios</Link>
-          <Link to="/privacidade" className="text-muted hover:text-white">Privacidade</Link>
-          <Link to="/termos" className="text-muted hover:text-white">Termos de uso</Link>
-          <button type="button" onClick={onCookies} className="cursor-pointer text-muted hover:text-white">Preferências de cookies</button>
+          <Link to="/sobre" className="tap text-muted hover:text-white">Sobre</Link>
+          <Link to="/redacao" className="tap text-muted hover:text-white">Redação</Link>
+          <Link to="/contato" className="tap text-muted hover:text-white">Contato e anúncios</Link>
+          <Link to="/privacidade" className="tap text-muted hover:text-white">Privacidade</Link>
+          <Link to="/termos" className="tap text-muted hover:text-white">Termos de uso</Link>
+          <button type="button" onClick={onCookies} className="tap cursor-pointer text-muted hover:text-white">Preferências de cookies</button>
         </nav>
         <div className="flex flex-col items-start gap-2 text-sm">
           <h2 className="font-display text-lg tracking-wide uppercase">Siga</h2>
@@ -218,7 +219,7 @@ export default function Layout() {
         {consent === null && (
           <motion.div role="region" aria-label="Aviso de cookies" initial={{ y: 120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 120, opacity: 0 }} className="card fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-3xl flex-col gap-3 p-4 shadow-2xl sm:flex-row sm:items-center">
             <p className="flex-1 text-sm text-muted">
-              Usamos cookies para publicidade e para melhorar o site. Você escolhe se os anúncios podem ser personalizados. <Link to="/privacidade" className="text-aqua underline">Saiba mais</Link>
+              Usamos cookies para publicidade e para melhorar o site. Você escolhe se os anúncios podem ser personalizados. <Link to="/privacidade" className="tap text-aqua underline">Saiba mais</Link>
             </p>
             <div className="flex gap-2">
               <button type="button" onClick={() => setConsent('denied')} className="btn btn-ghost flex-1">Recusar</button>
